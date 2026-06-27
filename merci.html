@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Merci - CONGOLAIS ECLAIRE</title>
+    <meta name="description" content="Page de remerciement après envoi de message à Mkongomani Angaza." />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          <img src="img/logo.png" alt="Logo CONGOLAIS ECLAIRE" class="brand-logo" />
+          <span class="brand-name">Mkongomani Angaza</span>
+        </a>
+        <nav class="main-nav" id="nav">
+          <button id="nav-toggle" aria-expanded="false">Menu</button>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_mission">Mission</a></li>
+            <li><a href="index.html" data-i18n="nav_activities">Activités</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="container section thank-you">
+        <div class="thank-you-card">
+          <h1 data-i18n="thank_you_title">Merci pour votre message !</h1>
+          <p data-i18n="thank_you_text">Nous avons bien reçu votre demande et nous reviendrons vers vous rapidement.</p>
+          <a class="btn" href="index.html" data-i18n="thank_you_back">Retour à l’accueil</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> CONGOLAIS ECLAIRE</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', ()=>{
+        const yearEl = document.getElementById('year');
+        if(yearEl) yearEl.textContent = new Date().getFullYear();
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('name') || '';
+        const title = document.querySelector('[data-i18n="thank_you_title"]');
+        if(title && name) title.textContent = `Merci ${decodeURIComponent(name)} !`;
+      });
+    </script>
+  </body>
+</html>
